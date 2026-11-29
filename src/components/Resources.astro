@@ -1,0 +1,19 @@
+---
+import { projectLinks } from '../data/links';
+
+const resources = [
+  { label: 'Paper', detail: 'PDF, 6 pages', href: projectLinks.paper, icon: 'document' },
+  { label: 'Code', detail: 'Repository', href: projectLinks.code, icon: 'code' },
+  { label: 'Supplementary', detail: 'Additional material', href: projectLinks.supplementary, icon: 'document' },
+].filter(resource => resource.href);
+---
+
+<!-- SECTION: Rows appear for every URL set in src/data/links.ts. -->
+<section class="resources-section shell" id="resources" aria-labelledby="resources-title">
+  <div class="resources-heading"><p class="eyebrow">Explore further</p><h2 id="resources-title">Links.</h2></div>
+  <div class="resource-list">
+    {resources.map(resource => (
+      <a class="resource-row" href={resource.href} target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href={`#icon-${resource.icon}`}/></svg><span class="resource-content"><strong>{resource.label}</strong><span>{resource.detail}</span></span><span class="resource-action">Open<span class="sr-only"> in a new tab</span></span></a>
+    ))}
+  </div>
+</section>

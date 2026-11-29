@@ -1,0 +1,98 @@
+---
+// Figure 2 from the paper, cut into its three panels. They share one camera,
+// so stacking them lets a reader switch placement in place.
+const layers = [
+  {
+    file: 'scene',
+    label: 'Point cloud',
+    stageLabel: 'Point Cloud',
+    title: 'The reconstructed scene.',
+    note: 'VGGT’s point map, scaled to meters with UniDepthV2. The person appears only as the partial surface each frame observed.',
+    alt: 'Top-down view of a reconstructed room as a dense point cloud. The person shows up as a diagonal trail of partial surfaces across the floor.',
+  },
+  {
+    file: 'prompthmr',
+    label: 'PromptHMR',
+    dot: 'prompt',
+    stageLabel: 'PromptHMR',
+    title: 'Composited as predicted.',
+    note: 'Every body is locally plausible, but global scale and depth are ambiguous, and placement in the scene is inconsistent.',
+    alt: 'The same scene with orange PromptHMR meshes. The trail of meshes sits apart from the person’s own points in the reconstruction.',
+  },
+  {
+    file: 'scenehmr',
+    label: 'SceneHMR',
+    dot: 'ours',
+    stageLabel: 'SceneHMR (ours)',
+    title: 'After alignment.',
+    note: 'Each frame’s visible SMPL surface is registered to the person’s points in the metric scene, giving scene-consistent placement across time.',
+    alt: 'The same scene with blue SceneHMR meshes, which follow the trail of the person’s points across the floor.',
+  },
+];
+const selected = layers.length - 1;
+
+const limitations = [
+  ['Too little of the person.', 'Heavy occlusion or segmentation errors can leave the masked human point cloud severely incomplete.'],
+  ['Initialization.', 'ICP is sensitive to its starting point, and the objective is highly non-convex for articulated shapes. A poor initial rotation or translation can converge to a local minimum.'],
+  ['Upstream reconstruction.', 'The pipeline leans on VGGT’s camera trajectory and point maps. When those degrade, alignment fails or loses much of its quality.'],
+  ['Long videos.', 'Global-attention reconstruction needs temporal downsampling to keep memory and compute in check.'],
+];
+---
+
+<section class="section-block shell" id="results" aria-labelledby="results-title">
+  <div class="section-heading">
+    <div><p class="eyebrow">Results</p><h2 id="results-title">Grounded in<br>the scene.</h2></div>
+  </div>
+
+  <div class="layers js-only" data-layers>
+    <figure class="layers-stage">
+      {layers.map(layer => (
+        <img
+          class="layer"
+          src={`static/images/layers/${layer.file}-800.webp`}
+          srcset={`static/images/layers/${layer.file}-800.webp 800w, static/images/layers/${layer.file}-1400.webp 1400w`}
+          sizes="(min-width: 62rem) 34rem, 88vw"
+          width="1898"
+          height="2396"
+          alt={layer.alt}
+          loading="lazy"
+          decoding="async"
+          draggable="false"
+        >
+      ))}
+      <!-- Sits over the label baked into each panel, so one label follows the selection. -->
+      <span class="layer-label" aria-hidden="true">
+        {layers.map((layer, index) => <span data-current={index === selected ? '' : undefined}>{layer.stageLabel}</span>)}
+      </span>
+    </figure>
+    <div class="layers-panel">
+      <div class="segmented" role="radiogroup" aria-label="Placement shown in the scene" style={`--count: ${layers.length}`}>
+        <span class="segmented-thumb" aria-hidden="true"></span>
+        {layers.map((layer, index) => (
+          <button class="segment" type="button" role="radio" aria-checked={index === selected ? 'true' : 'false'} tabindex={index === selected ? 0 : -1}>
+            {layer.dot && <span class={`dot dot-${layer.dot}`} aria-hidden="true"></span>}{layer.label}
+          </button>
+        ))}
+      </div>
+      <div class="layers-notes" aria-live="polite">
+        {layers.map((layer, index) => (
+          <p data-current={index === selected ? '' : undefined}><strong>{layer.title}</strong>{layer.note}</p>
+        ))}
+      </div>
+    </div>
+  </div>
+  <noscript>
+    <figure class="paper">
+      <img src="static/images/comparison-2400.webp" width="5940" height="2396" alt="Three views of one reconstructed scene, side by side: the point cloud alone, the scene with orange PromptHMR meshes placed inconsistently, and the scene with blue SceneHMR meshes following the person's path." loading="lazy">
+    </figure>
+  </noscript>
+
+  <details class="benchmark-details">
+    <summary><span>Limitation</span></summary>
+    <dl class="limitations">
+      {limitations.map(([term, description]) => (
+        <div><dt>{term}</dt><dd>{description}</dd></div>
+      ))}
+    </dl>
+  </details>
+</section>

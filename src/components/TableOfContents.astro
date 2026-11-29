@@ -1,0 +1,27 @@
+---
+import { videos } from '../data/videos';
+import { showCitation } from '../data/sections';
+
+const sections = [
+  ['teaser', 'Teaser'],
+  ['overview', 'Overview'],
+  ['method', 'Method'],
+  ['results', 'Results'],
+  ...(videos.length ? [['in-motion', 'In motion']] : []),
+  ['abstract', 'Abstract'],
+  ['resources', 'Links'],
+  ...(showCitation ? [['citation', 'Citation']] : []),
+];
+---
+
+<nav class="contents" aria-label="Table of contents">
+  <p class="contents-title" aria-hidden="true">Contents</p>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>
+    Contents
+  </button>
+  <ul id="site-nav">
+    {sections.map(([id, label]) => (
+      <li><a href={`#${id}`}>{label}</a></li>
+    ))}
+  </ul>
+</nav>

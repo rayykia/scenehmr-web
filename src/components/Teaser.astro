@@ -1,0 +1,19 @@
+---
+import Zoomable from './Zoomable.astro';
+---
+
+<figure class="teaser shell" id="teaser">
+  <div class="paper">
+    <Zoomable
+      name="teaser"
+      widths={[1280, 2048]}
+      zoomWidth={3200}
+      width={5490}
+      height={2326}
+      sizes="(min-width: 80rem) 60rem, (min-width: 46rem) 72vw, 88vw"
+      alt="A reconstructed room as a 3D point cloud with a trail of human meshes across it. Orange PromptHMR meshes sit apart from the blue SceneHMR meshes, which follow the person's path through the room. Two insets pair close-ups of the meshes with the matching video frames: a man standing at a kitchen counter, and the same man sitting on a couch talking on the phone."
+      eager
+    />
+  </div>
+  <figcaption class="figure-caption"><span><strong>Figure 1:</strong> <strong>Same bodies, grounded.</strong> SceneHMR moves camera-frame meshes from PromptHMR (orange) into scene-consistent world placement (blue) by aligning each frame's visible SMPL surface to the reconstructed metric scene. Insets show representative frames.</span></figcaption>
+</figure>

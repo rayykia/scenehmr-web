@@ -1,0 +1,9 @@
+---
+import citation from '../data/citation.bib?raw';
+---
+
+<section class="section-block reading citation-section" id="citation" aria-labelledby="citation-title">
+  <div class="citation-heading"><div><p class="eyebrow">Build on this work</p><h2 id="citation-title">Citation</h2></div><button class="button button-secondary copy-button" type="button" data-enhance hidden><svg class="icon" aria-hidden="true"><use href="#icon-copy"/></svg><span>Copy BibTeX</span></button></div>
+  <div class="citation-box"><pre><code id="bibtex-code">{citation.trimEnd()}</code></pre></div>
+  <div class="citation-meta"><a class="text-link" href="static/citation.bib" download>Download .bib</a><span class="copy-status" role="status" aria-live="polite"></span></div>
+</section>

@@ -1,0 +1,71 @@
+---
+import Zoomable from './Zoomable.astro';
+
+const steps = [
+  {
+    title: 'Reconstruct a metric scene.',
+    body: 'VGGT predicts a dense point map up to an unknown scale. One scale factor, estimated robustly against UniDepthV2 metric depth, brings the points and the camera motion into meters.',
+  },
+  {
+    title: 'Recover each person.',
+    body: 'YOLO boxes prompt SAM for instance masks, and DEVA tracks them through the video. Each mask prompts PromptHMR for a SMPL mesh, whose pose and shape then stay fixed.',
+  },
+  {
+    title: 'Keep the shared surface.',
+    body: 'The mask picks the person’s points out of the point map. Rasterizing the mesh with z-buffering, intersected with the same mask, keeps only the vertices the camera can see.',
+  },
+  {
+    title: 'Register with trimmed ICP.',
+    body: 'Starting from the offset between centroids, ICP solves a 6-DoF rigid transform per person and per frame, dropping the worst 5% of correspondences at every iteration.',
+  },
+];
+---
+
+<section class="section-band" id="method" aria-labelledby="method-title">
+  <div class="shell section-block">
+    <div class="section-heading">
+      <div><p class="eyebrow">The method</p><h2 id="method-title">Align only what<br>both can see.</h2></div>
+    </div>
+    <figure class="method-figure">
+      <div class="paper">
+        <Zoomable
+          name="pipeline"
+          widths={[1280, 2080]}
+          zoomWidth={3328}
+          width={3328}
+          height={2209}
+          sizes="(min-width: 62rem) 54rem, 88vw"
+          alt="Pipeline diagram in four stages: video sequence, detection and reconstruction, segmentation and pose estimation, fusion and alignment. Monocular RGB frames go to YOLO, whose bounding box prompts SAM and DEVA for a segmentation mask, which conditions PromptHMR to produce a camera-relative SMPL mesh per frame. In parallel VGGT produces a 3D scene point cloud with camera pose and depth; the mask is projected onto it to extract a human point cloud. A 6-DoF rigid ICP alignment joins the two branches into a final 3D scene with a world-space posed human mesh."
+        />
+      </div>
+      <figcaption class="figure-caption"><span><strong>Figure 3:</strong> <strong>Overview of SceneHMR.</strong> Segmentation masks condition PromptHMR and, projected onto the reconstructed geometry, extract the person's points. ICP aligns the two, yielding a world-space mesh composed with the 3D scene.</span></figcaption>
+    </figure>
+    <ol class="method-notes">
+      {steps.map((step, index) => (
+        <li><span class="step-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><h3>{step.title}</h3><p>{step.body}</p></li>
+      ))}
+    </ol>
+    <div class="method-detail">
+      <div class="method-detail-copy">
+        <p class="eyebrow">Why it holds</p>
+        <h3>Two descriptions of one surface.</h3>
+        <p>The visible point cloud is partial but metrically grounded. The visible mesh vertices are complete in pose but live in the camera frame. They differ in density and origin, yet agree in body orientation, pose, and proportions.</p>
+        <p>Restricted to that shared region, the alignment problem becomes well-conditioned, and ICP can estimate the global transform even under partial occlusion.</p>
+      </div>
+      <figure>
+        <div class="paper">
+          <Zoomable
+            name="visibility"
+            widths={[800, 1586]}
+            zoomWidth={1586}
+            width={1586}
+            height={644}
+            sizes="(min-width: 75rem) 36rem, (min-width: 50rem) 44rem, 88vw"
+            alt="Three views of the same seated man on the phone: the cropped input image, a green point cloud of his visible surface taken from the scene reconstruction, and the blue visible vertices of the parametric body mesh in the same pose."
+          />
+        </div>
+        <figcaption class="figure-caption"><span><strong>Figure 4:</strong> Cropped input, visible human point cloud from the scene geometry, and visible mesh vertices used for alignment.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>

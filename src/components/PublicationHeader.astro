@@ -1,0 +1,35 @@
+---
+import { projectLinks } from '../data/links';
+import { showCitation } from '../data/sections';
+
+// Add `url` to link a name to the author's homepage.
+const authors: { name: string; url?: string }[] = [
+  { name: 'Ruichen Deng' },
+  { name: 'Agelos Kratimenos' },
+  { name: 'Jinhao You' },
+  { name: 'Sean Zhang' },
+  { name: 'Jingyi Li' },
+];
+---
+
+<section class="publication-header" id="top" aria-labelledby="project-title">
+  <div class="shell">
+    <h1 id="project-title">Scene<span class="title-accent">HMR</span>: Scene-Consistent<br class="title-break"> Human Mesh Alignment</h1>
+    <p class="publication-deck">Training-free, test-time alignment that grounds recovered human meshes<br class="desktop-break"> in a metric 3D scene reconstructed from the same video.</p>
+    <ul class="authors" aria-label="Authors">
+      {authors.map(author => (
+        <li>{author.url ? <a href={author.url}>{author.name}</a> : <span>{author.name}</span>}</li>
+      ))}
+    </ul>
+    <p class="affiliations"><span>University of Pennsylvania</span></p>
+    <div class="publication-links" aria-label="Project resources">
+      <a class="button button-primary" href={projectLinks.paper} target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-document"/></svg>Paper<span class="sr-only"> (opens in a new tab)</span></a>
+      {projectLinks.code && (
+        <a class="button button-secondary" href={projectLinks.code} target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-code"/></svg>Code<span class="sr-only"> (opens in a new tab)</span></a>
+      )}
+      {showCitation && (
+        <a class="button button-secondary" href="#citation"><svg class="icon" aria-hidden="true"><use href="#icon-copy"/></svg>BibTeX</a>
+      )}
+    </div>
+  </div>
+</section>

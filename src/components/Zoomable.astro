@@ -1,0 +1,33 @@
+---
+// A figure image that opens in the lightbox. Without JavaScript the link
+// simply opens the full-resolution file.
+interface Props {
+  name: string;
+  widths: number[];
+  zoomWidth: number;
+  width: number;
+  height: number;
+  sizes: string;
+  alt: string;
+  eager?: boolean;
+}
+const { name, widths, zoomWidth, width, height, sizes, alt, eager = false } = Astro.props;
+const file = (w: number) => `static/images/${name}-${w}.webp`;
+const srcset = widths.map(w => `${file(w)} ${w}w`).join(', ');
+---
+
+<a class="zoomable" href={file(zoomWidth)} data-zoom data-zoom-width={zoomWidth}>
+  <img
+    src={file(widths[0])}
+    srcset={srcset}
+    sizes={sizes}
+    width={width}
+    height={height}
+    alt={alt}
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : undefined}
+    decoding={eager ? undefined : 'async'}
+  >
+  <span class="zoom-hint" aria-hidden="true"><svg class="icon"><use href="#icon-expand"/></svg></span>
+  <span class="sr-only"> (open larger view)</span>
+</a>

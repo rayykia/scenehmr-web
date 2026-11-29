@@ -1,0 +1,22 @@
+---
+import { videos } from '../data/videos';
+---
+
+<!-- SECTION: Renders once src/data/videos.ts has entries. -->
+{videos.length > 0 && (
+  <section class="section-band" id="in-motion" aria-labelledby="motion-title">
+    <div class="section-block shell">
+      <div class="section-heading"><div><p class="eyebrow">In motion</p><h2 id="motion-title">Frame by frame.</h2></div><p class="section-intro">Placement over time, on real monocular video.</p></div>
+      <div class="video-grid">
+        {videos.map(video => (
+          <figure>
+            <div class="video-frame">
+              <video controls playsinline preload="none" poster={video.poster} src={video.src}></video>
+            </div>
+            <figcaption><h3>{video.title}</h3><p>{video.caption}</p></figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+)}

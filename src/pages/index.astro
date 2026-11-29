@@ -1,0 +1,39 @@
+---
+import ProjectLayout from '../layouts/ProjectLayout.astro';
+import PublicationHeader from '../components/PublicationHeader.astro';
+import Teaser from '../components/Teaser.astro';
+import Method from '../components/Method.astro';
+import Results from '../components/Results.astro';
+import VideoDemos from '../components/VideoDemos.astro';
+import Resources from '../components/Resources.astro';
+import Citation from '../components/Citation.astro';
+import { showCitation } from '../data/sections';
+---
+
+<ProjectLayout>
+  <PublicationHeader slot="header" />
+  <Teaser />
+
+  <!-- SECTION: A short contribution statement before the technical detail. -->
+  <section class="section-block overview reading" id="overview" aria-labelledby="overview-title">
+    <p class="eyebrow">The idea</p>
+    <h2 id="overview-title">Right body.<br>Wrong place.</h2>
+    <div class="prose">
+      <p class="lead">Monocular human mesh recovery often gets the body right and its place in the world wrong. Global scale and depth stay ambiguous, so meshes composited into a reconstructed 3D scene end up placed inconsistently with it.</p>
+      <p>SceneHMR treats this as an alignment problem, not a learning problem. It reconstructs a metric point map of the scene from the same video, keeps each recovered pose and shape fixed, and estimates a per-frame 6-DoF rigid transform that moves the mesh onto the geometry the camera actually observed. It adds a lightweight geometric stage to existing HMR and reconstruction pipelines, with no retraining and no joint human–scene optimization.</p>
+    </div>
+  </section>
+
+  <Method />
+  <Results />
+  <VideoDemos />
+
+  <!-- SECTION: Full abstract, verbatim from the paper. -->
+  <section class="section-block reading" id="abstract" aria-labelledby="abstract-title">
+    <h2 id="abstract-title">Abstract</h2>
+    <div class="prose"><p>Monocular human mesh recovery often produces locally plausible bodies but yields ambiguous global scale and depth, leading to inconsistent placement when composited into a reconstructed 3D scene. We propose SceneHMR, a training-free test-time alignment framework that grounds HMR meshes in a metric scene coordinate system reconstructed from the same video. SceneHMR extracts mutually visible surfaces from (i) a metric point map and (ii) the predicted SMPL mesh via mask-guided visibility reasoning, and estimates a per-frame 6-DoF rigid transform using robust ICP. This produces scene-consistent human meshes that better agree with the reconstructed geometry under occlusion. We demonstrate improved geometric consistency over naïve composition on real monocular videos, enabling more reliable human–scene interaction analysis and AR compositing without retraining.</p></div>
+  </section>
+
+  <Resources />
+  {showCitation && <Citation />}
+</ProjectLayout>
